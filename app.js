@@ -339,10 +339,12 @@ async function showOpponentShowdown(){
 }
 
 /* ===== POPUP ===== */
+/* ===== POPUP ===== */
 function showWinPopup() {
   const mask = qs('#winMask');
   const closeBtn = qs('#winClose');
   if (!mask) return;
+
   mask.classList.add('show');
   mask.setAttribute('aria-hidden', 'false');
 
@@ -350,10 +352,11 @@ function showWinPopup() {
     mask.classList.remove('show');
     mask.setAttribute('aria-hidden', 'true');
   };
+
   closeBtn?.addEventListener('click', close, { once: true });
-  // клик по фону
-  mask.addEventListener('click', (e) => { if (e.target === mask) close(); }, { once: true });
+
 }
+
 
 /* ===== CONFETTI (ровный поток, мягкое завершение) ===== */
 const Confetti = (() => {
